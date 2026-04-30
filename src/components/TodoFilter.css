@@ -1,0 +1,42 @@
+.todo-filter {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 20px;
+  background: #12121e;
+  border-radius: 10px;
+  padding: 4px;
+}
+.todo-filter button {
+  flex: 1;
+  padding: 7px 0;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-family: inherit;
+  font-weight: 600;
+  color: #5a5a76;
+  cursor: pointer;
+  transition: all .3s;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  position: relative;
+}
+.todo-filter button[data-filter="all"].active {
+  color: #ff3b5c;
+  background: rgba(255, 59, 92, 0.1);
+  box-shadow: 0 0 16px rgba(255, 59, 92, 0.06);
+}
+.todo-filter button[data-filter="active"].active {
+  color: #ffa502;
+  background: rgba(255, 165, 2, 0.1);
+  box-shadow: 0 0 16px rgba(255, 165, 2, 0.06);
+}
+.todo-filter button[data-filter="completed"].active {
+  color: #00d4aa;
+  background: rgba(0, 212, 170, 0.1);
+  box-shadow: 0 0 16px rgba(0, 212, 170, 0.06);
+}
+.todo-filter button:not(.active):hover {
+  color: #8a8aa6;
+}

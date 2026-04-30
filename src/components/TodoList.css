@@ -1,0 +1,11 @@
+.todo-list {
+  list-style: none;
+}
+.todo-list-empty {
+  text-align: center;
+  color: #4a4a62;
+  font-size: 14px;
+  font-weight: 400;
+  padding: 40px 0;
+  letter-spacing: 0.3px;
+}

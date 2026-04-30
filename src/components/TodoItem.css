@@ -1,0 +1,119 @@
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid #1e1e32;
+  animation: itemIn 0.35s ease-out both;
+  position: relative;
+}
+.todo-item:last-child {
+  border-bottom: none;
+}
+.todo-item::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  transform: translateY(-50%) scaleY(0);
+  width: 3px;
+  height: 24px;
+  border-radius: 3px;
+  background: #ff3b5c;
+  transition: transform .3s, background .3s;
+}
+.todo-item:hover::before {
+  transform: translateY(-50%) scaleY(1);
+}
+.todo-item.completed::before {
+  background: #00d4aa;
+}
+
+@keyframes itemIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ── custom checkbox ── */
+.todo-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #3a3a54;
+  border-radius: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+  position: relative;
+  transition: all .25s;
+  background: transparent;
+}
+.todo-checkbox:hover {
+  border-color: #5a5a76;
+  background: rgba(255, 59, 92, 0.04);
+}
+.todo-checkbox:checked {
+  background: #ff3b5c;
+  border-color: #ff3b5c;
+}
+.todo-checkbox:checked::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 6px;
+  height: 11px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  animation: checkPop .2s ease-out;
+}
+@keyframes checkPop {
+  0% { transform: rotate(45deg) scale(0.5); opacity: 0; }
+  70% { transform: rotate(45deg) scale(1.1); }
+  100% { transform: rotate(45deg) scale(1); opacity: 1; }
+}
+
+/* ── text ── */
+.todo-text {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 400;
+  color: #f1f2f6;
+  line-height: 1.5;
+  word-break: break-all;
+  transition: color .3s;
+}
+.todo-item.completed .todo-text {
+  color: #4a4a62;
+  text-decoration: line-through;
+  text-decoration-color: #3a3a54;
+}
+
+/* ── delete ── */
+.todo-delete {
+  background: none;
+  border: none;
+  color: #3a3a54;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+  transition: all .25s;
+  flex-shrink: 0;
+  line-height: 1;
+  opacity: 0;
+}
+.todo-item:hover .todo-delete {
+  opacity: 1;
+}
+.todo-delete:hover {
+  color: #ff4757;
+  background: rgba(255, 71, 87, 0.1);
+}
